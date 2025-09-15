@@ -37,13 +37,21 @@ export default function DonationForm() {
 
     try {
       await addDonation(formData);
-      toast({
-        title: 'Success!',
-        description: 'Your donation has been submitted.',
-      });
-      // The redirect is handled in the server action, but as a fallback:
-      router.push('/donations');
+      // On success, the server action will redirect. 
+      // We can show a success toast here, but the user will be navigated away immediately.
+      // If the action throws an error, it will be caught below.
     } catch (error) {
+       // A redirect from a server action can sometimes be caught as an error on the client.
+      // We will only show the error toast if it's not a navigation-related interruption.
+      if (error && typeof error === 'object' && 'digest' in error) {
+        const digest = (error as { digest: string }).digest;
+        // This is a common digest for navigation interruptions.
+        // We can add more specific checks if needed.
+        if (digest.includes('NEXT_REDIRECT')) {
+           // This is an expected redirect, not a true error. Do nothing.
+           return;
+        }
+      }
       toast({
         variant: 'destructive',
         title: 'An error occurred',
