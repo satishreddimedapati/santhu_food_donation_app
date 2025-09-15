@@ -65,8 +65,8 @@ export default function DonationsTable({ donations }: { donations: DonationSeria
           </TableRow>
         </TableHeader>
         <TableBody>
-          {donations.map((donation) => (
-            <TableRow key={donation.id}>
+          {donations.map((donation, index) => (
+            <TableRow key={donation.id} className="animate-in fade-in-0" style={{ animationDelay: `${index * 50}ms` }}>
               <TableCell className="font-medium">{donation.donorName}</TableCell>
               <TableCell className="hidden sm:table-cell">{donation.foodType}</TableCell>
               <TableCell className="hidden md:table-cell">{donation.quantity}</TableCell>

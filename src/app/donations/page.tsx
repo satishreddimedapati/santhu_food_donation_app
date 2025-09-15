@@ -44,7 +44,7 @@ export default async function DonationsPage() {
 
   return (
     <div className="container py-8">
-      <Card>
+      <Card className="animate-in fade-in-0 duration-500">
         <CardHeader>
           <CardTitle>Available Donations</CardTitle>
           <CardDescription>
