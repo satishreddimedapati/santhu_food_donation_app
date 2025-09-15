@@ -15,7 +15,7 @@ async function getDonations() {
     const donations = querySnapshot.docs.map((doc) => {
       const data = doc.data() as Omit<Donation, 'id'>;
       // Handle cases where createdAt might not exist yet for a new document
-      const createdAt = data.createdAt ? data.createdAt.toDate().toISOString() : new Date().toISOString();
+      const createdAt = data.createdAt?.toDate ? data.createdAt.toDate().toISOString() : new Date(data.createdAt).toISOString();
       return {
         ...data,
         id: doc.id,

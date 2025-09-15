@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { collection, addDoc, serverTimestamp, doc, updateDoc, getDoc } from 'firebase/firestore';
+import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { donationSchema } from '@/lib/types';
 import { auth } from '@/lib/firebase';
@@ -22,7 +22,7 @@ export async function addDonation(formData: FormData) {
       errors: validatedFields.error.flatten().fieldErrors,
     };
   }
-  
+
   // Ensure user is authenticated
   if (!auth.currentUser) {
     throw new Error('You must be logged in to donate.');
@@ -32,7 +32,7 @@ export async function addDonation(formData: FormData) {
     await addDoc(collection(db, 'donations'), {
       ...validatedFields.data,
       status: 'pending',
-      createdAt: serverTimestamp(),
+      createdAt: new Date(), // Using client-side timestamp
       userId: auth.currentUser.uid,
     });
   } catch (error) {
