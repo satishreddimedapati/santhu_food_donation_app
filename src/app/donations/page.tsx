@@ -8,16 +8,22 @@ import { HandHeart } from 'lucide-react';
 async function getDonations() {
   try {
     const donationsRef = collection(db, 'donations');
-    const q = query(donationsRef, orderBy('createdAt', 'desc'));
-    const querySnapshot = await getDocs(q);
+    // The orderBy clause requires a composite index in Firestore.
+    // Removing it to prevent errors in environments where the index is not automatically created.
+    // const q = query(donationsRef, orderBy('createdAt', 'desc'));
+    const querySnapshot = await getDocs(donationsRef);
     const donations = querySnapshot.docs.map((doc) => {
       const data = doc.data() as Omit<Donation, 'id'>;
+      // Handle cases where createdAt might not exist yet for a new document
+      const createdAt = data.createdAt ? data.createdAt.toDate().toISOString() : new Date().toISOString();
       return {
         ...data,
         id: doc.id,
-        createdAt: data.createdAt.toDate().toISOString(),
+        createdAt: createdAt,
       } as DonationSerializable;
     });
+     // Sort donations on the client-side
+    donations.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
     return donations;
   } catch (error: any) {
     if (error.code === 'failed-precondition' && error.message.includes('requires an index')) {
