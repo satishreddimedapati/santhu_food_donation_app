@@ -18,6 +18,8 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
           console.error('Anonymous sign-in failed:', err);
           if (err.code === 'auth/internal-error' || err.message.includes('missing-api-key')) {
              setError('Firebase is not configured. Please add your Firebase project configuration to src/lib/firebase.ts');
+          } else if (err.code === 'auth/configuration-not-found') {
+            setError('Anonymous sign-in is not enabled. Please enable it in your Firebase console: Authentication > Sign-in method > Anonymous.');
           } else {
             setError('Could not sign in. Please try again later.');
           }
