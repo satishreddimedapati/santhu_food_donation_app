@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/header';
 import AuthProvider from '@/components/auth-provider';
+import Footer from '@/components/layout/footer';
 
 export const metadata: Metadata = {
   title: 'FoodConnect',
@@ -29,6 +30,7 @@ export default function RootLayout({
         <AuthProvider>
           <Header />
           <main className="flex-1">{children}</main>
+          <Footer />
           <Toaster />
         </AuthProvider>
       </body>
